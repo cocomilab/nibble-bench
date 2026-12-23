@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nibble-bench"
+version = "0.1.0"
+description = "Deterministic verification and benchmarking harness for W4A16 sub-byte CUDA/PyTorch kernels"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "torch>=2.3",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["nibble_bench*"]
